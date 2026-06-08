@@ -1,0 +1,8 @@
+# Jupyter Notebook Checkpoint Folder
+.ipynb_checkpoints
+
+# PyCache Folder
+__pycache__
+
+# BackUp Folder
+_Old_
