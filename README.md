@@ -127,10 +127,18 @@ Key idea is that PODEM only ever sets PIs. It never sets an internal wire direct
 
 It accomplishes all of this by:
 
-- method1:
-  - `function1()`: description1;
-- method2:
-  - `function2()`: description2;
+- defining the `Fault` class, which represents a single wire stuck at 0 or 1;
+- using the function `all_stuck_at_faults()`, which makes a stuck-at-0 and stuck-at-1 fault for every wire;
+- listing the inverting gate types and the controlling input value for each gate type;
+- defining the `PODEM` class, which searches for a test pattern one fault at a time:
+  - `generate()`: tries to find a test pattern for a fault, returning a dictionary of PI name to value if found, or `None` if not;
+  - `resimulate()`: re-runs the simulation for the current PI assignments;
+  - `podem()`: the recursive search itself (succeed if the fault reached an output, fail on a dead end, otherwise pick a goal, backtrace to an input, try one value then the opposite, and backtrack if both fail);
+  - `error_at_output()`: returns True if any output shows "D"/"D'" (the fault is visible there);
+  - `d_frontier()`: the gates whose output is still "X" but that have a "D"/"D'" on an input;
+  - `test_possible()`: a quick check for obvious dead ends (the fault is masked, or it is active but has nowhere to propagate);
+  - `objective()`: chooses the next (wire, value) goal, either activating the fault or propagating it one gate forward;
+  - `backtrace()`: walks backward from a goal wire to a primary input, returning the input wire and the value to set it to.
 
 ### 4.4. `FDDT_Main.ipynb` File
 ---
